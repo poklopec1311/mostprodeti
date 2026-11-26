@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Most pro děti | 1. transparentní portál pomoci dětem v nouzi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#162B4D',
+                            900: '#0F1E36',
+                            950: '#091221',
+                        },
+                        teal: {
+                            600: '#0D9488',
+                            700: '#0F766E',
+                            50: '#F0FDFA',
+                        },
+                        amber: {
+                            500: '#F59E0B',
+                            600: '#D97706',
+                            50: '#FFFBEB',
+                        },
+                        coral: {
+                            500: '#F97316',
+                            600: '#EA580C',
+                        },
+                        cream: '#FAF9F6',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(15, 30, 54, 0.08)',
+                        'card': '0 4px 20px -2px rgba(15, 30, 54, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #1E293B;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #0F1E36 0%, #0F766E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-pattern {
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        /* Custom range slider styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #F97316;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 2px 6px rgba(249, 115, 22, 0.4);
+            border: 3px solid #ffffff;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #E2E8F0;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500/20 selection:text-navy-900">
+
+    <!-- INVESTOR PITCH TOP BANNER -->
+    <div class="bg-navy-900 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium border-b border-white/10">
+        <span class="inline-flex items-center justify-center flex-wrap gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
+            <span data-i18n="topBanner">Koncept &amp; Investor Preview 2026 • Nadační fond je aktuálně v procesu oficiální registrace notářem.</span>
+        </span>
+    </div>
+
+    <!-- NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 to-teal-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="heart-handshake" class="w-5 h-5 text-amber-400"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-navy-900 block leading-none" data-i18n="brandName">Most pro děti</span>
+                        <span class="text-[11px] font-medium text-teal-700 tracking-wider uppercase" data-i18n="brandSub">V procesu registrace notářem</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+                    <a href="#mise" class="hover:text-navy-900 transition-colors" data-i18n="navMission">Mise</a>
+                    <a href="#pribeh" class="hover:text-navy-900 transition-colors" data-i18n="navStory">Náš příběh</a>
+                    <a href="#komu-pomahame" class="hover:text-navy-900 transition-colors" data-i18n="navWho">Komu pomáháme</a>
+                    <a href="#transparentni-ucet" class="hover:text-navy-900 transition-colors" data-i18n="navAccount">Transparentní účet</a>
+                    <a href="#investori" class="hover:text-navy-900 transition-colors" data-i18n="navInvestors">Pro investory</a>
+                </nav>
+
+                <!-- Right Controls: Language Toggle + CTA -->
+                <div class="flex items-center gap-3">
+                    <!-- CZ / EN Language Switcher -->
+                    <div class="inline-flex items-center bg-slate-200/80 p-1 rounded-xl border border-slate-300/60" role="group" aria-label="Language switcher">
+                        <button type="button" id="lang-cz" onclick="setLanguage('cz')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all bg-navy-900 text-white shadow-sm">
+                            CZ
+                        </button>
+                        <button type="button" id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all text-slate-600 hover:text-navy-900">
+                            EN
+                        </button>
+                    </div>
+
+                    <a href="#kontakt" class="hidden sm:inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all hover:shadow-md">
+                        <span data-i18n="navCta">Stát se partnerem</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-amber-400"></i>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-200/50" aria-label="Otevřít menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#mise" class="block py-2 text-base font-medium text-slate-700 hover:text-navy-900" data-i18n="navMission">Mise</a>
+            <a href="#pribeh" class="block py-2 text-base font-medium text-slate-700 hover:text-navy-900" data-i18n="navStory">Náš příběh</a>
+            <a href="#komu-pomahame" class="block py-2 text-base font-medium text-slate-700 hover:text-navy-900" data-i18n="navWho">Komu pomáháme</a>
+            <a href="#transparentni-ucet" class="block py-2 text-base font-medium text-slate-700 hover:text-navy-900" data-i18n="navAccount">Transparentní účet</a>
+            <a href="#investori" class="block py-2 text-base font-medium text-slate-700 hover:text-navy-900" data-i18n="navInvestors">Pro investory</a>
+            <a href="#kontakt" class="block w-full text-center mt-4 bg-navy-900 text-white font-semibold py-3 rounded-xl" data-i18n="navCta">
+                Stát se partnerem / Investorem
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="mise" class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <div class="absolute inset-0 hero-pattern opacity-40 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-600/20 text-teal-700 text-xs sm:text-sm font-semibold">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span data-i18n="heroBadge">1. český digitální portál přímé pomoci dětem</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-navy-900 tracking-tight leading-[1.12]" data-i18n-html="heroTitle">
+                        Žádné dítě by nemělo nést <span class="gradient-text">tíhu osudu samo.</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl" data-i18n-html="heroSubtitle">
+                        Budujeme první moderní nadační fond a technologickou platformu v ČR, která propojuje dárce a firmy přímo s dětmi, jež ztratily rodiče nebo vyrůstají v rodinách zasažených vážnou nemocí či invaliditou. Rychle, důstojně a s <strong class="text-navy-900 font-semibold">100% digitální transparentností</strong>.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#kontakt" class="inline-flex justify-center items-center gap-2.5 bg-coral-500 hover:bg-coral-600 text-white font-semibold px-7 py-4 rounded-2xl shadow-lg shadow-coral-500/25 transition-all hover:-translate-y-0.5 text-base">
+                            <span data-i18n="heroBtnPrimary">Podpořit vznik projektu (Investor / Partner)</span>
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#transparentni-ucet" class="inline-flex justify-center items-center gap-2 bg-white hover:bg-slate-50 text-navy-900 border border-slate-200 font-semibold px-7 py-4 rounded-2xl shadow-sm transition-all text-base">
+                            <i data-lucide="landmark" class="w-5 h-5 text-teal-600"></i>
+                            <span data-i18n="heroBtnSecondary">Transparentní účet &amp; status</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Pillars Bar -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-200/80">
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 rounded-lg bg-teal-50 text-teal-700 shrink-0">
+                                <i data-lucide="eye" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="font-display font-bold text-sm text-navy-900" data-i18n="trust1Title">100 % transparentnost</p>
+                                <p class="text-xs text-slate-500 mt-0.5" data-i18n="trust1Sub">Každá koruna sledovatelná v reálném čase</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 rounded-lg bg-amber-50 text-amber-600 shrink-0">
+                                <i data-lucide="zap" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="font-display font-bold text-sm text-navy-900" data-i18n="trust2Title">Přímá pomoc bez průtahů</p>
+                                <p class="text-xs text-slate-500 mt-0.5" data-i18n="trust2Sub">Překlenutí mezer státního systému</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 rounded-lg bg-navy-900/5 text-navy-900 shrink-0">
+                                <i data-lucide="user-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="font-display font-bold text-sm text-navy-900" data-i18n="trust3Title">Ověřené příběhy</p>
+                                <p class="text-xs text-slate-500 mt-0.5" data-i18n="trust3Sub">Garance lékařů a sociálních pracovníků</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Card (Fintech-Charity Dashboard Preview) -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-200/80">
+                        <!-- Floating Badge -->
+                        <div class="absolute -top-4 right-6 bg-navy-900 text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-md flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span data-i18n="dashBadge">Ukázka klientského portálu</span>
+                        </div>
+
+                        <div class="flex items-center justify-between pb-5 border-b border-slate-100">
+                            <div>
+                                <p class="text-xs font-medium text-slate-400 uppercase tracking-wider" data-i18n="dashOverline">Transparentní fond rodin</p>
+                                <h3 class="font-display font-bold text-lg text-navy-900 mt-0.5" data-i18n="dashTitle">Přehled cílené podpory</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center text-teal-700">
+                                <i data-lucide="shield" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+
+                        <!-- Simulated Live Ledger Items -->
+                        <div class="space-y-4 my-6">
+                            <div class="p-4 rounded-2xl bg-cream border border-slate-100 flex items-center justify-between">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-100 to-orange-100 text-navy-900 flex items-center justify-center shrink-0 border border-amber-200/70" title="Yasmine (4) & Haroun (2)">
+                                        <!-- Subtle SVG silhouette icon of 4yo girl and 2yo boy holding hands -->
+                                        <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <!-- Warm sun glow -->
+                                            <circle cx="24" cy="20" r="14" fill="#F59E0B" fill-opacity="0.22"/>
+                                            <!-- 4yo Girl (Yasmine) -->
+                                            <circle cx="17" cy="14" r="4.2" fill="#0F1E36"/>
+                                            <path d="M13 13.5C12.5 16 12 18.5 13 20C14 18.5 14.2 16.5 14.5 15.5" fill="#0F1E36"/>
+                                            <path d="M21 13.5C21.5 16 22 18.5 21 20C20 18.5 19.8 16.5 19.5 15.5" fill="#0F1E36"/>
+                                            <path d="M14.2 19.5C14.2 18.7 15 18 16 18H18C19 18 19.8 18.7 19.8 19.5L21.8 31.5H12.2L14.2 19.5Z" fill="#0F1E36"/>
+                                            <rect x="14.5" y="31.5" width="2" height="7.5" rx="1" fill="#0F1E36"/>
+                                            <rect x="17.5" y="31.5" width="2" height="7.5" rx="1" fill="#0F1E36"/>
+                                            <!-- Holding hands connector -->
+                                            <path d="M19.5 22.5L26.5 24.5" stroke="#0F1E36" stroke-width="2" stroke-linecap="round"/>
+                                            <!-- 2yo Boy (Haroun) -->
+                                            <circle cx="30.5" cy="19.5" r="3.8" fill="#0F1E36"/>
+                                            <path d="M27.8 24C27.8 23.2 28.5 22.6 29.3 22.6H31.7C32.5 22.6 33.2 23.2 33.2 24L33.8 32.5H27.2L27.8 24Z" fill="#0F1E36"/>
+                                            <rect x="28" y="32.5" width="2" height="6.5" rx="1" fill="#0F1E36"/>
+                                            <rect x="31" y="32.5" width="2" height="6.5" rx="1" fill="#0F1E36"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-sm text-navy-900" data-i18n="dashItem1Title">Školka &amp; základní potřeby</p>
+                                        <p class="text-xs text-slate-500" data-i18n="dashItem1Sub">Otec v invalidním / nemocenském režimu</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800" data-i18n="verifiedLabel">Ověřeno</span>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-cream border border-slate-100 flex items-center justify-between">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-sm" data-i18n="dashItem2Age">
+                                        8 let
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-sm text-navy-900" data-i18n="dashItem2Title">Obědy, kroužky a doučování</p>
+                                        <p class="text-xs text-slate-500" data-i18n="dashItem2Sub">Matka samoživitelka po ztrátě partnera</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800" data-i18n="verifiedLabel">Ověřeno</span>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-cream border border-slate-100 flex items-center justify-between">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-navy-900/10 text-navy-900 flex items-center justify-center font-bold text-sm" data-i18n="dashItem3Age">
+                                        12 let
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-sm text-navy-900" data-i18n="dashItem3Title">Psychologická péče &amp; studium</p>
+                                        <p class="text-xs text-slate-500" data-i18n="dashItem3Sub">Dítě v pěstounské péči prarodičů</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800" data-i18n="verifiedLabel">Ověřeno</span>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Summary Bar -->
+                        <div class="bg-navy-900 rounded-2xl p-4 text-white flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-slate-300" data-i18n="dashFeeLabel">Administrativní poplatek pro dárce</p>
+                                <p class="font-display font-bold text-lg text-amber-400" data-i18n="dashFeeValue">0 Kč (100 % jde dětem)</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-slate-300" data-i18n="dashOpsLabel">Provoz platformy</p>
+                                <p class="text-xs font-medium text-teal-300" data-i18n="dashOpsValue">Kryto partnery &amp; investory</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOUNDER STORY SECTION (AUTHENTIC, DIGNIFIED, EMOTIONALLY RESONANT) -->
+    <section id="pribeh" class="py-20 bg-white border-y border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left: Visual Silhouette Illustration of Yasmine (4) & Haroun (2) + Quote Card -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Warm Sunset Silhouette Frame -->
+                    <div class="rounded-3xl overflow-hidden shadow-soft border border-amber-200/70 bg-gradient-to-b from-amber-100 via-orange-100/80 to-navy-900 relative">
+                        <svg viewBox="0 0 480 280" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Silueta Yasmine (4 roky) a Harouna (2 roky) držících se za ruce">
+                            <defs>
+                                <linearGradient id="sunsetSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#FEF3C7"/>
+                                    <stop offset="48%" stop-color="#FDE68A"/>
+                                    <stop offset="78%" stop-color="#FDBA74"/>
+                                    <stop offset="100%" stop-color="#F59E0B"/>
+                                </linearGradient>
+                                <radialGradient id="sunGlow" cx="50%" cy="62%" r="45%">
+                                    <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.95"/>
+                                    <stop offset="50%" stop-color="#FCD34D" stop-opacity="0.5"/>
+                                    <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="groundGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#162B4D"/>
+                                    <stop offset="100%" stop-color="#091221"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Sky Background -->
+                            <rect width="480" height="280" fill="url(#sunsetSky)"/>
+                            <!-- Golden Setting Sun -->
+                            <circle cx="240" cy="175" r="120" fill="url(#sunGlow)"/>
+                            <circle cx="240" cy="178" r="46" fill="#FFFBEB" fill-opacity="0.85"/>
+
+                            <!-- Soft Distant Hills -->
+                            <path d="M0 218 Q130 194 260 214 T480 206 L480 280 L0 280 Z" fill="#D97706" fill-opacity="0.22"/>
+                            <path d="M0 226 Q190 212 340 225 T480 218 L480 280 L0 280 Z" fill="#92400E" fill-opacity="0.25"/>
+
+                            <!-- Subtle Floating Light Particles -->
+                            <circle cx="135" cy="85" r="2.5" fill="#FFFBEB" fill-opacity="0.75"/>
+                            <circle cx="348" cy="74" r="3" fill="#FFFBEB" fill-opacity="0.65"/>
+                            <circle cx="315" cy="115" r="2" fill="#FFFBEB" fill-opacity="0.8"/>
+                            <circle cx="165" cy="122" r="1.8" fill="#FFFBEB" fill-opacity="0.7"/>
+
+                            <!-- YASMINE (4-year-old girl, left, taller, gentle dress & flowing hair) -->
+                            <g fill="#0F1E36">
+                                <!-- Head -->
+                                <circle cx="204" cy="116" r="14.5"/>
+                                <!-- Ponytail / Flowing Hair -->
+                                <path d="M191 112 C180 116, 176 131, 183 142 C187 136, 190 127, 194 122 Z"/>
+                                <path d="M216 111 C222 117, 223 128, 219 135 C216 130, 215 123, 214 119 Z"/>
+                                <!-- Neck -->
+                                <rect x="200.5" y="129" width="7" height="7" rx="3"/>
+                                <!-- Dress / Torso -->
+                                <path d="M192 138 C192 134, 196 132, 200 132 L208 132 C212 132, 216 134, 216 138 L226 188 C212 192, 196 192, 182 188 Z"/>
+                                <!-- Left Outer Arm -->
+                                <path d="M193 137 C185 148, 182 162, 185 173" stroke="#0F1E36" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+                                <!-- Right Inner Arm reaching to hold Haroun's hand -->
+                                <path d="M214 138 C221 150, 228 160, 236 166" stroke="#0F1E36" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+                                <!-- Legs -->
+                                <rect x="194" y="187" width="7.5" height="39" rx="3.7"/>
+                                <rect x="206.5" y="187" width="7.5" height="39" rx="3.7"/>
+                                <!-- Little Shoes -->
+                                <ellipse cx="196.5" cy="226" rx="6.5" ry="3.2"/>
+                                <ellipse cx="211.5" cy="226" rx="6.5" ry="3.2"/>
+                            </g>
+
+                            <!-- HAROUN (2-year-old toddler boy, right, smaller stature, holding sister's hand) -->
+                            <g fill="#0F1E36">
+                                <!-- Head (toddler proportions) -->
+                                <circle cx="268" cy="142" r="13"/>
+                                <!-- Soft toddler hair tuft -->
+                                <path d="M261 130 C265 125, 272 125, 275 130 C271 129, 265 129, 261 130 Z"/>
+                                <!-- Neck -->
+                                <rect x="265" y="153" width="6" height="6" rx="2.5"/>
+                                <!-- Toddler Shirt & Shorts -->
+                                <path d="M257 160 C257 157, 260 155, 264 155 L272 155 C276 155, 279 157, 279 160 L281 196 L255 196 Z"/>
+                                <!-- Left Inner Arm reaching to hold Yasmine's hand -->
+                                <path d="M258 160 C250 163, 243 165, 236 166" stroke="#0F1E36" stroke-width="6" stroke-linecap="round" fill="none"/>
+                                <!-- Clasp of Hands Highlight -->
+                                <circle cx="236" cy="166" r="4.2" fill="#0F1E36"/>
+                                <!-- Right Outer Arm -->
+                                <path d="M278 160 C284 169, 286 179, 284 188" stroke="#0F1E36" stroke-width="6" stroke-linecap="round" fill="none"/>
+                                <!-- Legs -->
+                                <rect x="258.5" y="194" width="7" height="32" rx="3.5"/>
+                                <rect x="270.5" y="194" width="7" height="32" rx="3.5"/>
+                                <!-- Little Shoes -->
+                                <ellipse cx="261" cy="226" rx="6" ry="3"/>
+                                <ellipse cx="275" cy="226" rx="6" ry="3"/>
+                            </g>
+
+                            <!-- Foreground Meadow Ground -->
+                            <path d="M0 226 Q240 219 480 226 L480 280 L0 280 Z" fill="url(#groundGrad)"/>
+
+                            <!-- Name Tags Subtle Badges on Ground -->
+                            <g transform="translate(204, 247)" text-anchor="middle">
+                                <text fill="#FDE68A" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5">Yasmine (4)</text>
+                            </g>
+                            <g transform="translate(268, 247)" text-anchor="middle">
+                                <text fill="#FDE68A" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5">Haroun (2)</text>
+                            </g>
+                        </svg>
+
+                        <!-- Tender Bilingual Caption Bar -->
+                        <div class="bg-navy-950 text-center px-5 py-3.5 border-t border-white/10">
+                            <p class="font-display font-semibold text-xs sm:text-sm text-amber-300 tracking-wide flex items-center justify-center gap-2">
+                                <i data-lucide="heart" class="w-4 h-4 text-coral-500 fill-coral-500 shrink-0"></i>
+                                <span data-i18n="kidsCaption">Yasmine (4) a Haroun (2) – moje největší motivace</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Founder Quote Card -->
+                    <div class="bg-navy-900 text-white rounded-3xl p-7 sm:p-8 shadow-soft relative overflow-hidden">
+                        <div class="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-teal-600/20 blur-2xl"></div>
+                        <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-5">
+                            <i data-lucide="quote" class="w-5 h-5"></i>
+                        </div>
+                        <blockquote class="font-display font-semibold text-lg sm:text-xl leading-relaxed text-white mb-6" data-i18n="storyQuote">
+                            „Když vám v padesáti letech vážná nemoc vezme sílu pracovat naplno, vaše dvouletý Haroun a čtyřletá Yasmine se neptají, jak dlouho trvá vyřízení dávek. Potřebují jíst, růst a cítit bezpečí hned teď.“
+                        </blockquote>
+                        <div class="flex items-center gap-4 pt-5 border-t border-white/15">
+                            <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-teal-600 to-amber-500 flex items-center justify-center font-display font-bold text-base text-white shrink-0">
+                                Z
+                            </div>
+                            <div>
+                                <p class="font-display font-bold text-sm sm:text-base text-white" data-i18n="storyAuthor">Zakladatel projektu (50 let)</p>
+                                <p class="text-xs text-slate-300" data-i18n="storyAuthorSub">Otec Yasmine (4) a Harouna (2) • Autor vize Most pro děti</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Narrative -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold uppercase tracking-wider" data-i18n="storyTag">
+                        Proč projekt vzniká • Osobní příběh
+                    </div>
+
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 leading-tight" data-i18n="storyTitle">
+                        Z vlastní životní zkoušky vzniká systémová pomoc pro tisíce dalších rodin.
+                    </h2>
+
+                    <div class="space-y-4 text-slate-600 text-base sm:text-lg leading-relaxed">
+                        <p data-i18n-html="storyP1">
+                            Je mi padesát let a jsem tátou dvou malých dětí – čtyřleté <strong class="text-navy-900">Yasmine</strong> a dvouletého <strong class="text-navy-900">Harouna</strong>. Můj život a schopnost naplno pracovat však zásadně zasáhly <strong class="text-navy-900">chronické deprese</strong>. Ačkoliv dělám maximum pro to, abych se uzdravil a vrátil se do plného pracovního nasazení, ocitl jsem se v situaci, kdy mé příjmy dočasně nestačí na pokrytí všech potřeb mých dětí.
+                        </p>
+                        <p data-i18n-html="storyP2">
+                            Když jsem začal hledat přechodnou pomoc pro zajištění základních potřeb, školky a rozvoje Yasmine a Harouna, narazil jsem na tvrdou realitu: <strong class="text-navy-900">státní podpora je pomalá a často nevidí reálné náklady rodiny, zatímco běžné sbírky se soustředí téměř výhradně na akutní fyzické diagnózy.</strong> Rodiče s duševním onemocněním, invaliditou nebo náhlou ztrátou partnera zůstávají v tiché izolaci – a nejvíce na to doplácejí jejich děti.
+                        </p>
+                        <p data-i18n-html="storyP3">
+                            Rozhodl jsem se tuto mezeru změnit v příležitost pomoci nejen svým dětem, ale i tisícům dalších v celé České republice. Tak vzniká <strong class="text-teal-700">Most pro děti</strong> – důstojný, moderní a 100% transparentní nadační fond, kde se žádný rodič nemusí stydět požádat o překlenovací ruku pro budoucnost svých dětí.
+                        </p>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold" data-i18n="storyPill1">Přechodná i dlouhodobá pomoc</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold" data-i18n="storyPill2">Destigmatizace duševního zdraví</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold" data-i18n="storyPill3">Důstojnost pro rodiče i děti</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- WHO WE HELP SECTION (3 PILLARS) -->
+    <section id="komu-pomahame" class="py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-teal-700 font-bold text-xs uppercase tracking-widest" data-i18n="whoOverline">Cílová skupina</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mt-2" data-i18n="whoTitle">
+                    Komu Most pro děti pomáhá
+                </h2>
+                <p class="text-slate-600 text-lg mt-4" data-i18n="whoSubtitle">
+                    Soustředíme se na tři nejzranitelnější skupiny dětí, u kterých výpadek příjmu či ztráta rodiče přímo ohrožuje jejich dětství, vzdělání a zdravý vývoj.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Pillar 1 -->
+                <div class="bg-white rounded-3xl p-8 shadow-card border border-slate-200/70 hover:border-teal-600/40 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="home" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-navy-900 mb-3" data-i18n="pillar1Title">
+                        Děti, které ztratily oba rodiče
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6" data-i18n="pillar1Desc">
+                        Podpora dětí vyrůstajících u prarodičů, pěstounů nebo v náhradní péči. Hradíme vzdělávání, volnočasové aktivity, vybavení i odbornou psychologickou pomoc pro zvládnutí ztráty.
+                    </p>
+                    <ul class="space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 shrink-0"></i> <span data-i18n="pillar1Check1">Školní pomůcky a kroužky</span></li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 shrink-0"></i> <span data-i18n="pillar1Check2">Terapeutická a mentální podpora</span></li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-white rounded-3xl p-8 shadow-card border border-slate-200/70 hover:border-teal-600/40 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-teal-700 text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="users" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-navy-900 mb-3" data-i18n="pillar2Title">
+                        Děti samoživitelů po ztrátě partnera
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6" data-i18n="pillar2Desc">
+                        Když jeden z rodičů náhle odejde, zbývající rodič čelí obrovskému finančnímu i emočnímu tlaku. Pomáháme udržet životní standard dětí, bydlení i jejich běžný denní režim.
+                    </p>
+                    <ul class="space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 shrink-0"></i> <span data-i18n="pillar2Check1">Příspěvky na školku a školní obědy</span></li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 shrink-0"></i> <span data-i18n="pillar2Check2">Rychlá překlenovací finanční pomoc</span></li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-white rounded-3xl p-8 shadow-card border-2 border-amber-500/40 shadow-soft relative group">
+                    <div class="absolute top-5 right-5 bg-amber-50 text-amber-700 text-[11px] font-bold px-2.5 py-1 rounded-full" data-i18n="pillar3Badge">
+                        Klíčový pilíř
+                    </div>
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="heart-pulse" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-navy-900 mb-3" data-i18n="pillar3Title">
+                        Děti rodičů s invaliditou či vážnou nemocí
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6" data-i18n="pillar3Desc">
+                        Pro rodiny, kde rodič kvůli fyzickému onemocnění či závažným duševním potížím (např. chronické deprese) dočasně či trvale nemůže pracovat naplno a uživit děti.
+                    </p>
+                    <ul class="space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 shrink-0"></i> <span data-i18n="pillar3Check1">Zajištění základních potřeb malých dětí</span></li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 shrink-0"></i> <span data-i18n="pillar3Check2">Odlehčení rodiče v době léčby</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRANSPARENT ACCOUNT & NOTARY REGISTRATION STATUS SECTION -->
+    <section id="transparentni-ucet" class="py-16 lg:py-20 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Explicit Notary Registration Status Callout Banner -->
+            <div class="mb-10 bg-amber-50 border-2 border-amber-400/50 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <i data-lucide="scale" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-200/70 text-amber-900 text-xs font-bold uppercase tracking-wider mb-1.5" data-i18n="notaryBadge">
+                            Právní status založení
+                        </div>
+                        <h3 class="font-display font-extrabold text-lg sm:text-xl text-navy-900" data-i18n="notaryHeadline">
+                            Nadační fond je aktuálně v procesu oficiální registrace notářem.
+                        </h3>
+                        <p class="text-sm text-slate-700 mt-1 max-w-3xl leading-relaxed" data-i18n="notaryDesc">
+                            Připravujeme zakládací listinu formou notářského zápisu, zápis do nadačního rejstříku a následné zřízení plně veřejného transparentního účtu u Fio banky s napojením na veřejné API. Níže uvádíme náhled bankovní architektury připravené pro spuštění.
+                        </p>
+                    </div>
+                </div>
+                <div class="shrink-0 bg-white px-4 py-3 rounded-2xl border border-amber-300/70 text-xs font-semibold text-navy-900 flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping"></span>
+                    <span data-i18n="notaryStepLabel">Krok 1/3: Notářský zápis</span>
+                </div>
+            </div>
+
+            <!-- Transparent Account Card + Live API Ledger Preview -->
+            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Left: Bank Account Details & Copy-to-Clipboard -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-3xl p-7 sm:p-8 shadow-soft flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-teal-500/15 blur-2xl pointer-events-none"></div>
+                    
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-teal-300 text-xs font-bold">
+                                <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
+                                <span data-i18n="accBankLabel">Fio banka, a.s. • Veřejný účet</span>
+                            </span>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/30" data-i18n="accPreviewTag">
+                                Náhled / Rezervace
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-extrabold text-2xl text-white mb-2" data-i18n="accTitle">
+                            Transparentní účet fondu
+                        </h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-6" data-i18n="accSub">
+                            Každý příchozí dar i odchozí platba pro konkrétní rodinu bude okamžitě veřejně dohledatelná online 24/7 bez bankovního tajemství.
+                        </p>
+
+                        <!-- Copyable Account Box -->
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-4 mb-4">
+                            <span class="text-[11px] uppercase tracking-wider text-slate-300 block mb-1" data-i18n="accNumberLabel">Číslo transparentního účtu (CZK):</span>
+                            <div class="flex items-center justify-between gap-2">
+                                <code id="account-number-text" class="font-mono font-bold text-lg sm:text-xl text-amber-400 tracking-wide select-all">1234567890/2010</code>
+                                <button type="button" onclick="copyAccountNumber()" class="inline-flex items-center gap-1.5 bg-white text-navy-900 hover:bg-amber-400 hover:text-navy-950 font-bold text-xs px-3.5 py-2 rounded-xl transition-all shrink-0 shadow-sm">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span id="copy-btn-label" data-i18n="copyBtn">Kopírovat</span>
+                                </button>
+                            </div>
+                            <p id="copy-feedback" class="hidden text-xs text-emerald-300 font-semibold mt-2 flex items-center gap-1">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                <span data-i18n="copySuccess">Číslo účtu zkopírováno do schránky!</span>
+                            </p>
+                        </div>
+
+                        <!-- IBAN & SWIFT -->
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div class="bg-white/5 rounded-xl p-3 border border-white/10">
+                                <span class="text-slate-400 block">IBAN (EU / EUR)</span>
+                                <span class="font-mono font-semibold text-white mt-0.5 block">CZ65 2010 0000 0012 3456 7890</span>
+                            </div>
+                            <div class="bg-white/5 rounded-xl p-3 border border-white/10">
+                                <span class="text-slate-400 block">BIC / SWIFT</span>
+                                <span class="font-mono font-semibold text-white mt-0.5 block">FIOBCZPPXXX</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- QR Code + Status Footer -->
+                    <div class="mt-6 pt-5 border-t border-white/15 flex items-center gap-4">
+                        <!-- Stylized SVG QR Placeholder -->
+                        <div class="w-16 h-16 bg-white rounded-xl p-1.5 shrink-0 flex items-center justify-center shadow-inner" title="QR Platba (Náhled po registraci)">
+                            <svg viewBox="0 0 36 36" class="w-full h-full text-navy-900" fill="currentColor">
+                                <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zm18-4h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zm10-24h2v4h-2V4zm4 2h2v6h-2V6zm-6 6h4v2h-4v-2zm-12 4h6v2H2v-2zm8 0h4v4h-4v-4zm6 2h6v2h-6v-2zm8-2h4v6h-4v-6zm-10 6h2v4h-2v-4zm4 2h4v2h-4v-2zm6 2h4v6h-4v-6zm-12 4h6v2h-6v-2zm8 2h2v4h-2v-4z"/>
+                            </svg>
+                        </div>
+                        <div class="text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-white block mb-0.5" data-i18n="qrTitle">QR Platba &amp; API synchronizace</strong>
+                            <span data-i18n="qrNote">Aktivní ihned po dokončení zápisu notářem a vydání IČO nadačního fondu.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Live API Ledger Preview Table -->
+                <div class="lg:col-span-7 bg-cream rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-200/80">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-teal-700" data-i18n="ledgerOverline">Fio API Live Feed (Ukázka)</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl text-navy-900 mt-1" data-i18n="ledgerTitle">
+                                    Jak uvidí pohyby každý dárce i investor
+                                </h3>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-600 self-start">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-teal-600"></i>
+                                <span data-i18n="ledgerSync">Automatická synchronizace</span>
+                            </span>
+                        </div>
+
+                        <!-- Simulated Transaction Rows -->
+                        <div class="divide-y divide-slate-200/70 my-2">
+                            <div class="py-3.5 flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                        <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-sm text-navy-900" data-i18n="tx1Title">Firemní partner – TechPartners s.r.o.</p>
+                                        <p class="text-xs text-slate-500" data-i18n="tx1Sub">VS: 202601 • Příspěvek na školkovné a stravu</p>
+                                    </div>
+                                </div>
+                                <span class="font-mono font-bold text-sm text-emerald-700 whitespace-nowrap">+ 25 000 Kč</span>
+                            </div>
+
+                            <div class="py-3.5 flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-sm text-navy-900" data-i18n="tx2Title">Úhrada MŠ – Rodina #04 (2 děti, 2 a 4 roky)</p>
+                                        <p class="text-xs text-slate-500" data-i18n="tx2Sub">Přímá platba školkovného a obědů • Ověřeno lékařem</p>
+                                    </div>
+                                </div>
+                                <span class="font-mono font-bold text-sm text-navy-900 whitespace-nowrap">- 4 200 Kč</span>
+                            </div>
+
+                            <div class="py-3.5 flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                        <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-sm text-navy-900" data-i18n="tx3Title">Individuální dárce – Jana K.</p>
+                                        <p class="text-xs text-slate-500" data-i18n="tx3Sub">Pravidelný měsíční trvalý příkaz</p>
+                                    </div>
+                                </div>
+                                <span class="font-mono font-bold text-sm text-emerald-700 whitespace-nowrap">+ 1 500 Kč</span>
+                            </div>
+
+                            <div class="py-3.5 flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-sm text-navy-900" data-i18n="tx4Title">Dětská psychoterapie – Rodina #02</p>
+                                        <p class="text-xs text-slate-500" data-i18n="tx4Sub">Faktura č. 2026-18 • Dítě po ztrátě rodiče</p>
+                                    </div>
+                                </div>
+                                <span class="font-mono font-bold text-sm text-navy-900 whitespace-nowrap">- 2 400 Kč</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+                        <span data-i18n="ledgerFootLeft">Veškeré provozní náklady fondu jsou odděleny na samostatném provozním účtu.</span>
+                        <span class="font-bold text-teal-700" data-i18n="ledgerFootRight">100 % darů = přímá pomoc</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TRANSPARENT ECOSYSTEM & INTERACTIVE SIMULATOR -->
+    <section id="transparentnost" class="py-20 bg-navy-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-teal-600/15 blur-3xl rounded-full pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-amber-400 font-bold text-xs uppercase tracking-widest" data-i18n="simOverline">Fintech-Charity Model</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2" data-i18n="simTitle">
+                    Jak funguje transparentní ekosystém
+                </h2>
+                <p class="text-slate-300 text-lg mt-4" data-i18n="simSubtitle">
+                    Vyzkoušejte si interaktivní simulátor dopadu. Ukazuje, jak budou moci přispívat jednotlivci i firmy s okamžitým přehledem o reálném využití každé koruny.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Interactive Simulator Card -->
+                <div class="lg:col-span-7 bg-white text-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                    <!-- Toggle Individual / Company -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-navy-900" data-i18n="simCardTitle">Simulátor přímého dopadu</h3>
+                            <p class="text-xs text-slate-500" data-i18n="simCardSub">Zvolte typ dárce a výši podpory</p>
+                        </div>
+                        <div class="inline-flex p-1 bg-slate-100 rounded-xl self-start">
+                            <button id="btn-individual" onclick="setDonorType('individual')" class="px-4 py-2 rounded-lg text-xs font-bold transition-all bg-navy-900 text-white shadow-sm" data-i18n="simBtnInd">
+                                Jednotlivec
+                            </button>
+                            <button id="btn-company" onclick="setDonorType('company')" class="px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-navy-900" data-i18n="simBtnComp">
+                                Firma (CSR / ESG)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Amount Display & Slider -->
+                    <div class="my-8">
+                        <div class="flex justify-between items-end mb-3">
+                            <span class="text-sm font-medium text-slate-500" id="frequency-label" data-i18n="simFreqLabel">Měsíční nebo jednorázový příspěvek:</span>
+                            <span class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900" id="amount-display">1 500 Kč</span>
+                        </div>
+                        <input type="range" id="donation-slider" min="300" max="20000" step="100" value="1500" class="w-full">
+                        <div class="flex justify-between text-xs text-slate-400 mt-2 font-medium">
+                            <span id="min-label">300 Kč</span>
+                            <span id="mid-label">10 000 Kč</span>
+                            <span id="max-label">20 000 Kč</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Breakdown Cards -->
+                    <div class="bg-cream rounded-2xl p-5 border border-slate-200/70 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-teal-700" data-i18n="simImpactHeader">Konkrétní pomoc pro děti (100 % částky)</span>
+                            <span class="text-xs font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full" data-i18n="simZeroFee">0 % provize</span>
+                        </div>
+                        
+                        <div id="impact-items" class="grid sm:grid-cols-2 gap-3">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+
+                        <!-- Company ESG Bonus Box (Visible only in Company mode) -->
+                        <div id="company-esg-box" class="hidden mt-4 pt-4 border-t border-slate-200 flex items-start gap-3">
+                            <div class="p-2 rounded-lg bg-amber-100 text-amber-700 shrink-0">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                            <div class="text-xs text-slate-600">
+                                <strong class="text-navy-900 block mb-0.5" data-i18n="simEsgTitle">Firemní ESG &amp; Daňový benefit:</strong>
+                                <span data-i18n="simEsgDesc">Automaticky generované potvrzení o daru pro snížení základu daně, veřejný profil partnera na portálu a čtvrtletní report dopadu pro vaše zaměstnance a klienty.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: 3 Ecosystem Pillars -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center shrink-0">
+                                <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-lg text-white" data-i18n="eco1Title">Víceúrovňové ověřování žádostí</h4>
+                                <p class="text-sm text-slate-300 mt-1.5 leading-relaxed" data-i18n="eco1Desc">
+                                    Každý příběh prochází verifikací ve spolupráci se sociálními pracovníky, ošetřujícími lékaři nebo OSPOD. Dárce má jistotu, že pomoc směřuje skutečným rodinám v nouzi.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
+                                <i data-lucide="credit-card" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-lg text-white" data-i18n="eco2Title">Cílené poukázky a přímé platby</h4>
+                                <p class="text-sm text-slate-300 mt-1.5 leading-relaxed" data-i18n="eco2Desc">
+                                    Peníze neposíláme jen jako anonymní hotovost – tam, kde je to vhodné, hradíme přímo školkovné, obědy, kroužky, dětské oblečení nebo potravinové karty.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-coral-500/20 text-coral-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="building-2" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-lg text-white" data-i18n="eco3Title">B2B portál pro firemní dárce</h4>
+                                <p class="text-sm text-slate-300 mt-1.5 leading-relaxed" data-i18n="eco3Desc">
+                                    Firmy mohou adoptovat konkrétní region nebo program (např. „Školka pro 50 dětí“), zapojit své zaměstnance formou matching fondů a naplňovat své ESG cíle s měřitelným lidským dopadem.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INVESTOR VISION & ROADMAP -->
+    <section id="investori" class="py-20 lg:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6">
+                <div class="max-w-2xl">
+                    <span class="text-teal-700 font-bold text-xs uppercase tracking-widest" data-i18n="roadOverline">Pro investory &amp; strategické partnery</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mt-2" data-i18n="roadTitle">
+                        Vize a implementační roadmapa
+                    </h2>
+                    <p class="text-slate-600 text-lg mt-3" data-i18n="roadSubtitle">
+                        Hledáme partnera, který pomůže nastartovat technologické jádro platformy a dokončit právní ukotvení nadačního fondu.
+                    </p>
+                </div>
+                <div class="bg-white px-5 py-3 rounded-2xl border border-slate-200/80 shadow-sm text-sm">
+                    <span class="text-slate-500" data-i18n="roadStatusLabel">Aktuální stav:</span>
+                    <strong class="text-navy-900 ml-1" data-i18n="roadStatusVal">Registrace notářem &amp; MVP</strong>
+                </div>
+            </div>
+
+            <!-- 3 Phases Grid -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Phase 1 -->
+                <div class="bg-white rounded-3xl p-8 border-2 border-navy-900 shadow-soft relative">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-900 text-white text-xs font-bold mb-5" data-i18n="phase1Tag">
+                        Fáze 1 • Q1–Q2 (Aktuální)
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-navy-900 mb-3" data-i18n="phase1Title">
+                        Registrace notářem &amp; MVP platformy
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5" data-i18n="phase1Desc">
+                        Dokončení notářského zápisu nadačního fondu, aktivace veřejného transparentního účtu, spuštění webové platformy a ustavení správní rady.
+                    </p>
+                    <div class="space-y-2 text-xs font-semibold text-navy-900 bg-cream p-4 rounded-2xl">
+                        <div data-i18n="phase1B1">• Notářský zápis NF &amp; aktivace transparentního účtu</div>
+                        <div data-i18n="phase1B2">• Vývoj zabezpečeného klientského portálu</div>
+                        <div data-i18n="phase1B3">• Pilotní podpora prvních 10 rodin</div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-card">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold mb-5" data-i18n="phase2Tag">
+                        Fáze 2 • Q3–Q4
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-navy-900 mb-3" data-i18n="phase2Title">
+                        Ověřovací síť &amp; První stovky dětí
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5" data-i18n="phase2Desc">
+                        Navázání partnerství s krajskými sociálními odbory, neziskovými organizacemi, psychology a lékaři pro rychlou verifikaci žádostí z celé ČR.
+                    </p>
+                    <div class="space-y-2 text-xs font-medium text-slate-600 bg-slate-50 p-4 rounded-2xl">
+                        <div data-i18n="phase2B1">• Automatizovaný portál pro žadatele</div>
+                        <div data-i18n="phase2B2">• Napojení na platební brány a pravidelné dárce</div>
+                        <div data-i18n="phase2B3">• První osvětová kampaň o skryté chudobě dětí</div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-card">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold mb-5" data-i18n="phase3Tag">
+                        Fáze 3 • Rok 2+
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-navy-900 mb-3" data-i18n="phase3Title">
+                        Firemní B2B ekosystém &amp; Škálování
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5" data-i18n="phase3Desc">
+                        Spuštění samoobslužného CSR/ESG portálu pro české i mezinárodní firmy, zaměstnanecké sbírky a dlouhodobé stipendijní programy pro děti.
+                    </p>
+                    <div class="space-y-2 text-xs font-medium text-slate-600 bg-slate-50 p-4 rounded-2xl">
+                        <div data-i18n="phase3B1">• ESG dashboardy a certifikace pro firmy</div>
+                        <div data-i18n="phase3B2">• Partnerství s dodavateli (potraviny, školky)</div>
+                        <div data-i18n="phase3B3">• Celorepublikový standard přímé pomoci</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT / INVESTOR MEETING CTA SECTION -->
+    <section id="kontakt" class="py-20 bg-white border-t border-slate-200/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-teal-700 rounded-3xl p-8 sm:p-12 lg:p-14 text-white shadow-2xl">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    
+                    <div class="lg:col-span-6 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold">
+                            <i data-lucide="handshake" class="w-4 h-4"></i>
+                            <span data-i18n="ctaBadge">Pojďme společně položit základní kámen</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight" data-i18n="ctaTitle">
+                            Chcete být u zrodu 1. portálu svého druhu v Česku?
+                        </h2>
+                        <p class="text-slate-200 text-base leading-relaxed" data-i18n="ctaDesc">
+                            Hledáme strategického investora, zakládajícího partnera nebo mentora, který pomůže proměnit tuto vizi ve funkční platformu s reálným společenským dopadem.
+                        </p>
+                        <div class="pt-2 space-y-2 text-sm text-slate-200">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="mail" class="w-4 h-4 text-amber-400"></i>
+                                <span>zakladatel@mostprodeti.cz</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
+                                <span data-i18n="ctaLocation">Praha / Celá Česká republika</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6">
+                        <form id="investor-form" onsubmit="handleFormSubmit(event)" class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 space-y-4 shadow-lg">
+                            <h3 class="font-display font-bold text-lg text-navy-900" data-i18n="formTitle">Domluvit schůzku nebo vyžádat detailní plán</h3>
+                            
+                            <div>
+                                <label for="name" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="formNameLabel">Vaše jméno / Společnost</label>
+                                <input type="text" id="name" required placeholder="Jan Novák / Investiční skupina s.r.o." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-teal-600">
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="formEmailLabel">E-mail nebo telefon</label>
+                                <input type="text" id="email" required placeholder="jan.novak@firma.cz" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-teal-600">
+                            </div>
+
+                            <div>
+                                <label for="role" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="formRoleLabel">Forma spolupráce</label>
+                                <select id="role" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-teal-600 bg-white">
+                                    <option value="investor" data-i18n="formOpt1">Strategický investor / Zakládající partner</option>
+                                    <option value="csr" data-i18n="formOpt2">Firemní partner (CSR / ESG)</option>
+                                    <option value="expert" data-i18n="formOpt3">Odborný garant (právo, sociální sféra, IT)</option>
+                                    <option value="donor" data-i18n="formOpt4">Individuální podporovatel</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="w-full bg-coral-500 hover:bg-coral-600 text-white font-bold py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                                <span data-i18n="formSubmit">Odeslat nezávazný kontakt</span>
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+
+                            <!-- Confirmation Message Box (No alert()) -->
+                            <div id="form-feedback" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium" data-i18n="formSuccess">
+                                Děkujeme za váš zájem! Vaše zpráva byla zaznamenána. Zakladatel projektu se vám ozve obratem.
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-950 text-slate-400 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-teal-700 flex items-center justify-center text-white">
+                        <i data-lucide="heart-handshake" class="w-5 h-5 text-amber-400"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-lg text-white block leading-none" data-i18n="brandName">Most pro děti</span>
+                        <span class="text-xs text-slate-400" data-i18n="footerTagline">1. transparentní portál pomoci dětem v nouzi</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-6 text-sm">
+                    <a href="#mise" class="hover:text-white transition-colors" data-i18n="navMission">Mise</a>
+                    <a href="#pribeh" class="hover:text-white transition-colors" data-i18n="navStory">Náš příběh</a>
+                    <a href="#komu-pomahame" class="hover:text-white transition-colors" data-i18n="navWho">Komu pomáháme</a>
+                    <a href="#transparentni-ucet" class="hover:text-white transition-colors" data-i18n="navAccount">Transparentní účet</a>
+                    <a href="#investori" class="hover:text-white transition-colors" data-i18n="navInvestors">Pro investory</a>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-slate-400">
+                <p data-i18n-html="footerLegal">
+                    <strong class="text-amber-400">Právní upozornění: Nadační fond je aktuálně v procesu oficiální registrace notářem.</strong> Tento web slouží jako prezentační koncept a podklad pro jednání s investory a zakládajícími partnery připravovaného Nadačního fondu Most pro děti. Veřejná sbírka bude spuštěna až po dokončení notářského zápisu, zápisu do nadačního rejstříku a oznámení příslušnému krajskému úřadu dle zákona č. 117/2001 Sb.
+                </p>
+                <p class="shrink-0 text-slate-500">© 2026 Most pro děti</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVITY & BILINGUAL (CZ/EN) SCRIPT -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Current Language State
+        let currentLang = 'cz';
+        let currentDonorType = 'individual';
+
+        // Complete Dictionary for CZ and EN
+        const translations = {
+            cz: {
+                topBanner: "Koncept & Investor Preview 2026 • Nadační fond je aktuálně v procesu oficiální registrace notářem.",
+                brandName: "Most pro děti",
+                brandSub: "V procesu registrace notářem",
+                navMission: "Mise",
+                navStory: "Náš příběh",
+                navWho: "Komu pomáháme",
+                navAccount: "Transparentní účet",
+                navInvestors: "Pro investory",
+                navCta: "Stát se partnerem",
+                heroBadge: "1. český digitální portál přímé pomoci dětem",
+                heroTitle: 'Žádné dítě by nemělo nést <span class="gradient-text">tíhu osudu samo.</span>',
+                heroSubtitle: 'Budujeme první moderní nadační fond a technologickou platformu v ČR, která propojuje dárce a firmy přímo s dětmi, jež ztratily rodiče nebo vyrůstají v rodinách zasažených vážnou nemocí či invaliditou. Rychle, důstojně a s <strong class="text-navy-900 font-semibold">100% digitální transparentností</strong>.',
+                heroBtnPrimary: "Podpořit vznik projektu (Investor / Partner)",
+                heroBtnSecondary: "Transparentní účet & status",
+                trust1Title: "100 % transparentnost",
+                trust1Sub: "Každá koruna sledovatelná v reálném čase",
+                trust2Title: "Přímá pomoc bez průtahů",
+                trust2Sub: "Překlenutí mezer státního systému",
+                trust3Title: "Ověřené příběhy",
+                trust3Sub: "Garance lékařů a sociálních pracovníků",
+                dashBadge: "Ukázka klientského portálu",
+                dashOverline: "Transparentní fond rodin",
+                dashTitle: "Přehled cílené podpory",
+                dashItem1Age: "2 & 4r",
+                dashItem1Title: "Školka & základní potřeby",
+                dashItem1Sub: "Otec v invalidním / nemocenském režimu",
+                dashItem2Age: "8 let",
+                dashItem2Title: "Obědy, kroužky a doučování",
+                dashItem2Sub: "Matka samoživitelka po ztrátě partnera",
+                dashItem3Age: "12 let",
+                dashItem3Title: "Psychologická péče & studium",
+                dashItem3Sub: "Dítě v pěstounské péči prarodičů",
+                verifiedLabel: "Ověřeno",
+                dashFeeLabel: "Administrativní poplatek pro dárce",
+                dashFeeValue: "0 Kč (100 % jde dětem)",
+                dashOpsLabel: "Provoz platformy",
+                dashOpsValue: "Kryto partnery & investory",
+                kidsCaption: "Yasmine (4) a Haroun (2) – moje největší motivace",
+                storyQuote: "„Když vám v padesáti letech vážná nemoc vezme sílu pracovat naplno, váš dvouletý Haroun a čtyřletá Yasmine se neptají, jak dlouho trvá vyřízení dávek. Potřebují jíst, růst a cítit bezpečí hned teď.“",
+                storyAuthor: "Zakladatel projektu (50 let)",
+                storyAuthorSub: "Otec Yasmine (4) a Harouna (2) • Autor vize Most pro děti",
+                storyTag: "Proč projekt vzniká • Osobní příběh",
+                storyTitle: "Z vlastní životní zkoušky vzniká systémová pomoc pro tisíce dalších rodin.",
+                storyP1: 'Je mi padesát let a jsem tátou dvou malých dětí – čtyřleté <strong class="text-navy-900">Yasmine</strong> a dvouletého <strong class="text-navy-900">Harouna</strong>. Můj život a schopnost naplno pracovat však zásadně zasáhly <strong class="text-navy-900">chronické deprese</strong>. Ačkoliv dělám maximum pro to, abych se uzdravil a vrátil se do plného pracovního nasazení, ocitl jsem se v situaci, kdy mé příjmy dočasně nestačí na pokrytí všech potřeb mých dětí.',
+                storyP2: 'Když jsem začal hledat přechodnou pomoc pro zajištění základních potřeb, školky a rozvoje Yasmine a Harouna, narazil jsem na tvrdou realitu: <strong class="text-navy-900">státní podpora je pomalá a často nevidí reálné náklady rodiny, zatímco běžné sbírky se soustředí téměř výhradně na akutní fyzické diagnózy.</strong> Rodiče s duševním onemocněním, invaliditou nebo náhlou ztrátou partnera zůstávají v tiché izolaci – a nejvíce na to doplácejí jejich děti.',
+                storyP3: 'Rozhodl jsem se tuto mezeru změnit v příležitost pomoci nejen svým dětem, ale i tisícům dalších v celé České republice. Tak vzniká <strong class="text-teal-700">Most pro děti</strong> – důstojný, moderní a 100% transparentní nadační fond, kde se žádný rodič nemusí stydět požádat o překlenovací ruku pro budoucnost svých dětí.',
+                storyPill1: "Přechodná i dlouhodobá pomoc",
+                storyPill2: "Destigmatizace duševního zdraví",
+                storyPill3: "Důstojnost pro rodiče i děti",
+                whoOverline: "Cílová skupina",
+                whoTitle: "Komu Most pro děti pomáhá",
+                whoSubtitle: "Soustředíme se na tři nejzranitelnější skupiny dětí, u kterých výpadek příjmu či ztráta rodiče přímo ohrožuje jejich dětství, vzdělání a zdravý vývoj.",
+                pillar1Title: "Děti, které ztratily oba rodiče",
+                pillar1Desc: "Podpora dětí vyrůstajících u prarodičů, pěstounů nebo v náhradní péči. Hradíme vzdělávání, volnočasové aktivity, vybavení i odbornou psychologickou pomoc pro zvládnutí ztráty.",
+                pillar1Check1: "Školní pomůcky a kroužky",
+                pillar1Check2: "Terapeutická a mentální podpora",
+                pillar2Title: "Děti samoživitelů po ztrátě partnera",
+                pillar2Desc: "Když jeden z rodičů náhle odejde, zbývající rodič čelí obrovskému finančnímu i emočnímu tlaku. Pomáháme udržet životní standard dětí, bydlení i jejich běžný denní režim.",
+                pillar2Check1: "Příspěvky na školku a školní obědy",
+                pillar2Check2: "Rychlá překlenovací finanční pomoc",
+                pillar3Badge: "Klíčový pilíř",
+                pillar3Title: "Děti rodičů s invaliditou či vážnou nemocí",
+                pillar3Desc: "Pro rodiny, kde rodič kvůli fyzickému onemocnění či závažným duševním potížím (např. chronické deprese) dočasně či trvale nemůže pracovat naplno a uživit děti.",
+                pillar3Check1: "Zajištění základních potřeb malých dětí",
+                pillar3Check2: "Odlehčení rodiče v době léčby",
+                notaryBadge: "Právní status založení",
+                notaryHeadline: "Nadační fond je aktuálně v procesu oficiální registrace notářem.",
+                notaryDesc: "Připravujeme zakládací listinu formou notářského zápisu, zápis do nadačního rejstříku a následné zřízení plně veřejného transparentního účtu u Fio banky s napojením na veřejné API. Níže uvádíme náhled bankovní architektury připravené pro spuštění.",
+                notaryStepLabel: "Krok 1/3: Notářský zápis",
+                accBankLabel: "Fio banka, a.s. • Veřejný účet",
+                accPreviewTag: "Náhled / Rezervace",
+                accTitle: "Transparentní účet fondu",
+                accSub: "Každý příchozí dar i odchozí platba pro konkrétní rodinu bude okamžitě veřejně dohledatelná online 24/7 bez bankovního tajemství.",
+                accNumberLabel: "Číslo transparentního účtu (CZK):",
+                copyBtn: "Kopírovat",
+                copySuccess: "Číslo účtu zkopírováno do schránky!",
+                qrTitle: "QR Platba & API synchronizace",
+                qrNote: "Aktivní ihned po dokončení zápisu notářem a vydání IČO nadačního fondu.",
+                ledgerOverline: "Fio API Live Feed (Ukázka)",
+                ledgerTitle: "Jak uvidí pohyby každý dárce i investor",
+                ledgerSync: "Automatická synchronizace",
+                tx1Title: "Firemní partner – TechPartners s.r.o.",
+                tx1Sub: "VS: 202601 • Příspěvek na školkovné a stravu",
+                tx2Title: "Úhrada MŠ – Rodina #04 (2 děti, 2 a 4 roky)",
+                tx2Sub: "Přímá platba školkovného a obědů • Ověřeno lékařem",
+                tx3Title: "Individuální dárce – Jana K.",
+                tx3Sub: "Pravidelný měsíční trvalý příkaz",
+                tx4Title: "Dětská psychoterapie – Rodina #02",
+                tx4Sub: "Faktura č. 2026-18 • Dítě po ztrátě rodiče",
+                ledgerFootLeft: "Veškeré provozní náklady fondu jsou odděleny na samostatném provozním účtu.",
+                ledgerFootRight: "100 % darů = přímá pomoc",
+                simOverline: "Fintech-Charity Model",
+                simTitle: "Jak funguje transparentní ekosystém",
+                simSubtitle: "Vyzkoušejte si interaktivní simulátor dopadu. Ukazuje, jak budou moci přispívat jednotlivci i firmy s okamžitým přehledem o reálném využití každé koruny.",
+                simCardTitle: "Simulátor přímého dopadu",
+                simCardSub: "Zvolte typ dárce a výši podpory",
+                simBtnInd: "Jednotlivec",
+                simBtnComp: "Firma (CSR / ESG)",
+                simFreqLabel: "Měsíční nebo jednorázový příspěvek:",
+                simImpactHeader: "Konkrétní pomoc pro děti (100 % částky)",
+                simZeroFee: "0 % provize",
+                simEsgTitle: "Firemní ESG & Daňový benefit:",
+                simEsgDesc: "Automaticky generované potvrzení o daru pro snížení základu daně, veřejný profil partnera na portálu a čtvrtletní report dopadu pro vaše zaměstnance a klienty.",
+                eco1Title: "Víceúrovňové ověřování žádostí",
+                eco1Desc: "Každý příběh prochází verifikací ve spolupráci se sociálními pracovníky, ošetřujícími lékaři nebo OSPOD. Dárce má jistotu, že pomoc směřuje skutečným rodinám v nouzi.",
+                eco2Title: "Cílené poukázky a přímé platby",
+                eco2Desc: "Peníze neposíláme jen jako anonymní hotovost – tam, kde je to vhodné, hradíme přímo školkovné, obědy, kroužky, dětské oblečení nebo potravinové karty.",
+                eco3Title: "B2B portál pro firemní dárce",
+                eco3Desc: "Firmy mohou adoptovat konkrétní region nebo program (např. „Školka pro 50 dětí“), zapojit své zaměstnance formou matching fondů a naplňovat své ESG cíle s měřitelným lidským dopadem.",
+                roadOverline: "Pro investory & strategické partnery",
+                roadTitle: "Vize a implementační roadmapa",
+                roadSubtitle: "Hledáme partnera, který pomůže nastartovat technologické jádro platformy a dokončit právní ukotvení nadačního fondu.",
+                roadStatusLabel: "Aktuální stav:",
+                roadStatusVal: "Registrace notářem & MVP",
+                phase1Tag: "Fáze 1 • Q1–Q2 (Aktuální)",
+                phase1Title: "Registrace notářem & MVP platformy",
+                phase1Desc: "Dokončení notářského zápisu nadačního fondu, aktivace veřejného transparentního účtu, spuštění webové platformy a ustavení správní rady.",
+                phase1B1: "• Notářský zápis NF & aktivace transparentního účtu",
+                phase1B2: "• Vývoj zabezpečeného klientského portálu",
+                phase1B3: "• Pilotní podpora prvních 10 rodin",
+                phase2Tag: "Fáze 2 • Q3–Q4",
+                phase2Title: "Ověřovací síť & První stovky dětí",
+                phase2Desc: "Navázání partnerství s krajskými sociálními odbory, neziskovými organizacemi, psychology a lékaři pro rychlou verifikaci žádostí z celé ČR.",
+                phase2B1: "• Automatizovaný portál pro žadatele",
+                phase2B2: "• Napojení na platební brány a pravidelné dárce",
+                phase2B3: "• První osvětová kampaň o skryté chudobě dětí",
+                phase3Tag: "Fáze 3 • Rok 2+",
+                phase3Title: "Firemní B2B ekosystém & Škálování",
+                phase3Desc: "Spuštění samoobslužného CSR/ESG portálu pro české i mezinárodní firmy, zaměstnanecké sbírky a dlouhodobé stipendijní programy pro děti.",
+                phase3B1: "• ESG dashboardy a certifikace pro firmy",
+                phase3B2: "• Partnerství s dodavateli (potraviny, školky)",
+                phase3B3: "• Celorepublikový standard přímé pomoci",
+                ctaBadge: "Pojďme společně položit základní kámen",
+                ctaTitle: "Chcete být u zrodu 1. portálu svého druhu v Česku?",
+                ctaDesc: "Hledáme strategického investora, zakládajícího partnera nebo mentora, který pomůže proměnit tuto vizi ve funkční platformu s reálným společenským dopadem.",
+                ctaLocation: "Praha / Celá Česká republika",
+                formTitle: "Domluvit schůzku nebo vyžádat detailní plán",
+                formNameLabel: "Vaše jméno / Společnost",
+                formEmailLabel: "E-mail nebo telefon",
+                formRoleLabel: "Forma spolupráce",
+                formOpt1: "Strategický investor / Zakládající partner",
+                formOpt2: "Firemní partner (CSR / ESG)",
+                formOpt3: "Odborný garant (právo, sociální sféra, IT)",
+                formOpt4: "Individuální podporovatel",
+                formSubmit: "Odeslat nezávazný kontakt",
+                formSuccess: "Děkujeme za váš zájem! Vaše zpráva byla zaznamenána. Zakladatel projektu se vám ozve obratem.",
+                footerTagline: "1. transparentní portál pomoci dětem v nouzi",
+                footerLegal: '<strong class="text-amber-400">Právní upozornění: Nadační fond je aktuálně v procesu oficiální registrace notářem.</strong> Tento web slouží jako prezentační koncept a podklad pro jednání s investory a zakládajícími partnery připravovaného Nadačního fondu Most pro děti. Veřejná sbírka bude spuštěna až po dokončení notářského zápisu, zápisu do nadačního rejstříku a oznámení příslušnému krajskému úřadu dle zákona č. 117/2001 Sb.'
+            },
+            en: {
+                topBanner: "Concept & Investor Preview 2026 • The endowment fund is currently in the process of official registration by a notary public.",
+                brandName: "Bridge for Children",
+                brandSub: "In notary registration process",
+                navMission: "Mission",
+                navStory: "Our Story",
+                navWho: "Who We Help",
+                navAccount: "Transparent Account",
+                navInvestors: "For Investors",
+                navCta: "Become a Partner",
+                heroBadge: "1st Czech digital portal for direct aid to children",
+                heroTitle: 'No child should carry <span class="gradient-text">life’s heaviest burden alone.</span>',
+                heroSubtitle: 'We are building the first modern endowment fund and fintech-charity platform in the Czech Republic connecting individual and corporate donors directly with children who lost parents or live in families hit by severe illness or disability. Fast, dignified, and with <strong class="text-navy-900 font-semibold">100% digital transparency</strong>.',
+                heroBtnPrimary: "Support Project Launch (Investor / Partner)",
+                heroBtnSecondary: "Transparent Account & Status",
+                trust1Title: "100% Transparency",
+                trust1Sub: "Every crown traceable in real time",
+                trust2Title: "Direct Aid Without Delays",
+                trust2Sub: "Bridging gaps in state welfare",
+                trust3Title: "Verified Stories",
+                trust3Sub: "Endorsed by doctors & social workers",
+                dashBadge: "Client Portal Preview",
+                dashOverline: "Transparent Family Fund",
+                dashTitle: "Targeted Support Overview",
+                dashItem1Age: "2 & 4y",
+                dashItem1Title: "Preschool & basic essentials",
+                dashItem1Sub: "Father on disability / medical leave",
+                dashItem2Age: "8 yrs",
+                dashItem2Title: "School lunches, clubs & tutoring",
+                dashItem2Sub: "Single mother after loss of partner",
+                dashItem3Age: "12 yrs",
+                dashItem3Title: "Psychological care & education",
+                dashItem3Sub: "Child raised by grandparents",
+                verifiedLabel: "Verified",
+                dashFeeLabel: "Administrative fee for donors",
+                dashFeeValue: "0 CZK (100% goes to children)",
+                dashOpsLabel: "Platform operations",
+                dashOpsValue: "Covered by partners & investors",
+                kidsCaption: "Yasmine (4) and Haroun (2) – my greatest motivation",
+                storyQuote: "“When a serious illness takes away your ability to work full-time at age fifty, your two-year-old Haroun and four-year-old Yasmine don’t ask how long state benefits take to process. They need food, growth, and security right now.”",
+                storyAuthor: "Project Founder (50 years old)",
+                storyAuthorSub: "Father of Yasmine (4) & Haroun (2) • Creator of Bridge for Children",
+                storyTag: "Why This Exists • Personal Story",
+                storyTitle: "From a personal life trial emerges systemic support for thousands of families.",
+                storyP1: 'I am fifty years old and the father of two young children—four-year-old <strong class="text-navy-900">Yasmine</strong> and two-year-old <strong class="text-navy-900">Haroun</strong>. My life and ability to work full-time have been deeply affected by <strong class="text-navy-900">chronic depression</strong>. Although I am doing everything possible to recover and return to full working capacity, I found myself in a situation where my income temporarily falls short of covering all my children’s needs.',
+                storyP2: 'When I began looking for transitional help to cover preschool and basic essentials for Yasmine and Haroun, I hit a harsh reality: <strong class="text-navy-900">state support is slow and overlooks real family costs, while traditional charity drives focus almost exclusively on acute physical diagnoses.</strong> Parents facing mental illness, disability, or the sudden loss of a partner remain in silent isolation—and their children pay the highest price.',
+                storyP3: 'I decided to turn this gap into a solution not just for my own kids, but for thousands of children across the Czech Republic. That is why <strong class="text-teal-700">Bridge for Children (Most pro děti)</strong> is being born—a dignified, modern, and 100% transparent endowment fund where no parent ever has to feel ashamed to ask for a helping hand for their children’s future.',
+                storyPill1: "Transitional & long-term aid",
+                storyPill2: "Destigmatizing mental health",
+                storyPill3: "Dignity for parents & children",
+                whoOverline: "Target Group",
+                whoTitle: "Who Bridge for Children Helps",
+                whoSubtitle: "We focus on the three most vulnerable groups of children where a sudden drop in income or loss of a parent directly threatens their childhood, education, and development.",
+                pillar1Title: "Children who lost both parents",
+                pillar1Desc: "Supporting children raised by grandparents, foster parents, or kinship carers. We fund education, extracurriculars, essentials, and professional psychological care to help process grief.",
+                pillar1Check1: "School supplies & after-school activities",
+                pillar1Check2: "Therapeutic & mental health support",
+                pillar2Title: "Children of single parents after loss of a partner",
+                pillar2Desc: "When one parent passes away unexpectedly, the surviving parent faces immense financial and emotional strain. We help preserve the children’s living standards, housing, and daily stability.",
+                pillar2Check1: "Preschool tuition & school meal grants",
+                pillar2Check2: "Rapid transitional financial bridge",
+                pillar3Badge: "Core Pillar",
+                pillar3Title: "Children of parents with disability or severe illness",
+                pillar3Desc: "For families where a parent cannot work full-time or provide due to physical disability or severe mental health conditions (such as chronic depression).",
+                pillar3Check1: "Covering daily essentials for young children",
+                pillar3Check2: "Relieving parental burden during treatment",
+                notaryBadge: "Legal Incorporation Status",
+                notaryHeadline: "The endowment fund is currently in the process of official registration by a notary public.",
+                notaryDesc: "We are finalizing the founding deed via notarial record, registration in the Czech Endowment Register, and subsequent activation of a fully public transparent account at Fio banka connected via open API. Below is the live banking architecture prepared for launch.",
+                notaryStepLabel: "Step 1/3: Notarial Deed",
+                accBankLabel: "Fio banka, a.s. • Public Account",
+                accPreviewTag: "Preview / Reserved",
+                accTitle: "Transparent Fund Account",
+                accSub: "Every incoming donation and outgoing payment for a verified family will be publicly auditable online 24/7 with zero banking secrecy.",
+                accNumberLabel: "Transparent Account Number (CZK):",
+                copyBtn: "Copy",
+                copySuccess: "Account number copied to clipboard!",
+                qrTitle: "QR Payment & API Synchronization",
+                qrNote: "Active immediately upon completion of notary registration and issuance of the fund's official ID (IČO).",
+                ledgerOverline: "Fio API Live Feed (Preview)",
+                ledgerTitle: "How every donor and investor tracks funds",
+                ledgerSync: "Real-time API Sync",
+                tx1Title: "Corporate Partner – TechPartners s.r.o.",
+                tx1Sub: "Ref: 202601 • Preschool & nutrition grant",
+                tx2Title: "Preschool Tuition – Family #04 (2 kids, ages 2 & 4)",
+                tx2Sub: "Direct payment to kindergarten • Physician verified",
+                tx3Title: "Individual Donor – Jana K.",
+                tx3Sub: "Recurring monthly standing order",
+                tx4Title: "Child Psychotherapy – Family #02",
+                tx4Sub: "Invoice #2026-18 • Child after loss of parent",
+                ledgerFootLeft: "All operational costs of the fund are strictly separated on an independent operating account.",
+                ledgerFootRight: "100% of donations = direct aid",
+                simOverline: "Fintech-Charity Model",
+                simTitle: "How the Transparent Ecosystem Works",
+                simSubtitle: "Try the interactive impact simulator. See how individuals and companies can contribute with immediate visibility into the real-world impact of every crown.",
+                simCardTitle: "Direct Impact Simulator",
+                simCardSub: "Select donor type and contribution amount",
+                simBtnInd: "Individual",
+                simBtnComp: "Corporate (CSR / ESG)",
+                simFreqLabel: "Monthly or one-time contribution:",
+                simImpactHeader: "Tangible aid for children (100% of amount)",
+                simZeroFee: "0% fee",
+                simEsgTitle: "Corporate ESG & Tax Benefit:",
+                simEsgDesc: "Automatically generated tax-deductible donation certificate, public partner profile on the portal, and quarterly impact reports for your employees and stakeholders.",
+                eco1Title: "Multi-Tier Application Verification",
+                eco1Desc: "Every family case is verified in cooperation with social workers, attending physicians, or child welfare authorities (OSPOD). Donors know their help reaches genuine families in need.",
+                eco2Title: "Targeted Vouchers & Direct Payments",
+                eco2Desc: "Rather than anonymous cash alone, we pay preschool fees, school lunches, extracurriculars, children’s clothing, or grocery vouchers directly where appropriate.",
+                eco3Title: "B2B Portal for Corporate Donors",
+                eco3Desc: "Companies can adopt a specific region or program (e.g. 'Preschool for 50 Children'), engage employees through matching funds, and meet ESG goals with measurable human impact.",
+                roadOverline: "For Investors & Strategic Partners",
+                roadTitle: "Vision & Implementation Roadmap",
+                roadSubtitle: "We are seeking a strategic partner to help power the platform’s technological core and finalize the legal foundation.",
+                roadStatusLabel: "Current Stage:",
+                roadStatusVal: "Notary Registration & MVP",
+                phase1Tag: "Phase 1 • Q1–Q2 (Current)",
+                phase1Title: "Notary Registration & Platform MVP",
+                phase1Desc: "Finalizing the notarial deed of the endowment fund, activating the public transparent bank account, launching the web platform, and appointing the board.",
+                phase1B1: "• Notarial registration & transparent account activation",
+                phase1B2: "• Secure donor & family portal development",
+                phase1B3: "• Pilot support for the first 10 families",
+                phase2Tag: "Phase 2 • Q3–Q4",
+                phase2Title: "Verification Network & First Hundreds of Kids",
+                phase2Desc: "Partnering with regional social departments, NGOs, psychologists, and doctors for rapid nationwide case verification across the Czech Republic.",
+                phase2B1: "• Automated digital portal for applicants",
+                phase2B2: "• Payment gateway & recurring donor integration",
+                phase2B3: "• First awareness campaign on hidden child poverty",
+                phase3Tag: "Phase 3 • Year 2+",
+                phase3Title: "Corporate B2B Ecosystem & Scaling",
+                phase3Desc: "Launching a self-service CSR/ESG portal for Czech and international companies, employee giving campaigns, and long-term educational scholarships.",
+                phase3B1: "• ESG dashboards & impact certification for companies",
+                phase3B2: "• Direct vendor partnerships (groceries, preschools)",
+                phase3B3: "• Nationwide benchmark for transparent direct aid",
+                ctaBadge: "Let’s lay the cornerstone together",
+                ctaTitle: "Want to co-create the 1st portal of its kind in Czechia?",
+                ctaDesc: "We are looking for a strategic investor, founding partner, or mentor to help turn this vision into a high-impact platform with lasting social value.",
+                ctaLocation: "Prague / Nationwide Czech Republic",
+                formTitle: "Schedule a meeting or request the detailed deck",
+                formNameLabel: "Your Name / Company",
+                formEmailLabel: "Email or Phone Number",
+                formRoleLabel: "Type of Partnership",
+                formOpt1: "Strategic Investor / Founding Partner",
+                formOpt2: "Corporate Partner (CSR / ESG)",
+                formOpt3: "Advisory Expert (Legal, Social Work, IT)",
+                formOpt4: "Individual Supporter",
+                formSubmit: "Send Non-Binding Inquiry",
+                formSuccess: "Thank you for your interest! Your message has been recorded. The founder will reach out to you shortly.",
+                footerTagline: "1st transparent portal for direct aid to children in need",
+                footerLegal: '<strong class="text-amber-400">Legal Notice: The endowment fund is currently in the process of official registration by a notary public.</strong> This website serves as a presentation concept and pitch deck for prospective investors and founding partners of the upcoming Bridge for Children Endowment Fund (Nadační fond Most pro děti). Public fundraising will commence strictly after completion of the notarial deed, entry into the Endowment Register, and notification to the competent Regional Authority pursuant to Czech Act No. 117/2001 Coll.'
+            }
+        };
+
+        // Language Switcher Function
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            const btnCz = document.getElementById('lang-cz');
+            const btnEn = document.getElementById('lang-en');
+
+            if (lang === 'cz') {
+                btnCz.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all bg-navy-900 text-white shadow-sm";
+                btnEn.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all text-slate-600 hover:text-navy-900";
+            } else {
+                btnEn.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all bg-navy-900 text-white shadow-sm";
+                btnCz.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all text-slate-600 hover:text-navy-900";
+            }
+
+            const dict = translations[lang];
+
+            // Update plain text nodes
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            // Update rich HTML nodes
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (dict[key] !== undefined) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            // Re-render simulator items in active language
+            updateSimulator();
+        }
+
+        // Copy Account Number to Clipboard (iframe-safe fallback)
+        function copyAccountNumber() {
+            const accText = document.getElementById('account-number-text').textContent.trim();
+            const feedback = document.getElementById('copy-feedback');
+            
+            const tempInput = document.createElement('input');
+            tempInput.value = accText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                feedback.classList.remove('hidden');
+                setTimeout(() => {
+                    feedback.classList.add('hidden');
+                }, 3500);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Interactive Impact Simulator Logic
+        const slider = document.getElementById('donation-slider');
+        const amountDisplay = document.getElementById('amount-display');
+        const impactItems = document.getElementById('impact-items');
+        const companyEsgBox = document.getElementById('company-esg-box');
+        const btnIndividual = document.getElementById('btn-individual');
+        const btnCompany = document.getElementById('btn-company');
+        const minLabel = document.getElementById('min-label');
+        const midLabel = document.getElementById('mid-label');
+        const maxLabel = document.getElementById('max-label');
+
+        function formatCZK(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Kč";
+        }
+
+        function setDonorType(type) {
+            currentDonorType = type;
+            if (type === 'individual') {
+                btnIndividual.className = "px-4 py-2 rounded-lg text-xs font-bold transition-all bg-navy-900 text-white shadow-sm";
+                btnCompany.className = "px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-navy-900";
+                companyEsgBox.classList.add('hidden');
+                slider.min = 300;
+                slider.max = 20000;
+                slider.step = 100;
+                slider.value = 1500;
+                minLabel.textContent = "300 Kč";
+                midLabel.textContent = "10 000 Kč";
+                maxLabel.textContent = "20 000 Kč";
+            } else {
+                btnCompany.className = "px-4 py-2 rounded-lg text-xs font-bold transition-all bg-navy-900 text-white shadow-sm";
+                btnIndividual.className = "px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-navy-900";
+                companyEsgBox.classList.remove('hidden');
+                slider.min = 5000;
+                slider.max = 250000;
+                slider.step = 5000;
+                slider.value = 30000;
+                minLabel.textContent = "5 000 Kč";
+                midLabel.textContent = "125 000 Kč";
+                maxLabel.textContent = "250 000 Kč";
+            }
+            updateSimulator();
+        }
+
+        function updateSimulator() {
+            const val = parseInt(slider.value, 10);
+            amountDisplay.textContent = formatCZK(val);
+
+            const meals = Math.floor(val / 45);
+            const kindergartenMonths = (val / 1500).toFixed(1).replace('.0', '');
+            const therapySessions = Math.floor(val / 1200);
+            const supportedFamilies = Math.max(1, Math.floor(val / 5000));
+
+            let itemsHTML = '';
+
+            if (currentDonorType === 'individual') {
+                const mealTitle = currentLang === 'cz' ? `${meals} teplých obědů` : `${meals} warm lunches`;
+                const mealSub = currentLang === 'cz' ? `ve školce nebo školní jídelně` : `in preschool or school cafeteria`;
+                const kgTitle = currentLang === 'cz' ? `${kindergartenMonths} měs. školkovného` : `${kindergartenMonths} mos. preschool`;
+                const kgSub = currentLang === 'cz' ? `pro předškolní děti (2–5 let)` : `for preschool children (ages 2–5)`;
+
+                itemsHTML = `
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-100 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="utensils" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm text-navy-900">${mealTitle}</p>
+                            <p class="text-[11px] text-slate-500">${mealSub}</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-100 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="baby" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm text-navy-900">${kgTitle}</p>
+                            <p class="text-[11px] text-slate-500">${kgSub}</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                const famWordCz = supportedFamilies === 1 ? 'rodina' : (supportedFamilies < 5 ? 'rodiny' : 'rodin');
+                const famWordEn = supportedFamilies === 1 ? 'family' : 'families';
+                const famTitle = currentLang === 'cz'
+                    ? `${supportedFamilies} ${famWordCz} v krizovém měsíci`
+                    : `${supportedFamilies} ${famWordEn} in a crisis month`;
+                const famSub = currentLang === 'cz'
+                    ? `kompletní překlenovací balíček`
+                    : `complete transitional support package`;
+                const therTitle = currentLang === 'cz'
+                    ? `${therapySessions} odborných terapií`
+                    : `${therapySessions} therapy sessions`;
+                const therSub = currentLang === 'cz'
+                    ? `dětský psycholog či krizová intervence`
+                    : `child psychologist or crisis intervention`;
+
+                itemsHTML = `
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-100 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm text-navy-900">${famTitle}</p>
+                            <p class="text-[11px] text-slate-500">${famSub}</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-100 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm text-navy-900">${therTitle}</p>
+                            <p class="text-[11px] text-slate-500">${therSub}</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            impactItems.innerHTML = itemsHTML;
+            lucide.createIcons();
+        }
+
+        slider.addEventListener('input', updateSimulator);
+        // Initial render
+        updateSimulator();
+
+        // Form submission handler (custom UI feedback, no alert)
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const feedback = document.getElementById('form-feedback');
+            feedback.classList.remove('hidden');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
